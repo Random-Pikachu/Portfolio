@@ -97,5 +97,5 @@ placeholder content, console errors, or more than 8 font sizes on a page.
 ## 3. Working style
 - **Autonomy:** decide what the code or a sensible default can decide. Ask the owner only about taste or product truth that cannot be inferred, and then one short question at a time.
 - **Verify by looking.** Never report UI work as done without opening the screenshots yourself.
-- **Git:** work on the session's feature branch, write small commits with clear messages, and never push to `main` without explicit permission.
+- **Git:** never commit to `main`. All work happens on a feature branch with small, clearly described commits, and reaches `main` only through a pull request the owner reviews and merges. Open the PR when a milestone is reviewable (directions locked and first section built, or the full redesign). Include 1440px and 390px screenshots and the gate result in the PR body.
 - **Keep files current:** update `README.md` when structure or commands change, and update `PRODUCT.md` when the owner states a new product fact.

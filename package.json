@@ -10,7 +10,12 @@
     "preview": "vite preview",
     "build:client": "vite build",
     "prerender": "vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
-    "photos": "node scripts/build-photos.mjs"
+    "photos": "node scripts/build-photos.mjs",
+    "design:shoot": "node scripts/design/shoot.mjs",
+    "design:gate": "node scripts/design/gate.mjs",
+    "design:detect": ".claude/skills/impeccable/scripts/impeccable detect src/ index.html photography.html",
+    "design:check": "npm run design:detect && npm run design:gate",
+    "design:detect:built": ".claude/skills/impeccable/scripts/impeccable detect dist/index.html dist/photography.html"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.17",
@@ -30,10 +35,12 @@
     "@types/react": "^19.2.5",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.1.1",
+    "axe-core": "4.14.0",
     "eslint": "^9.39.1",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
+    "playwright": "1.63.0",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.46.4",
     "vite": "^7.2.4"

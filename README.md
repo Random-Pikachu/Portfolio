@@ -121,6 +121,28 @@ duplicate pages.
 
 ---
 
+## ✦ Design workflow (for coding agents)
+
+Redesigns follow a design-first, agent-driven setup. The rules are in
+[`AGENTS.md`](AGENTS.md) (§2), and `CLAUDE.md` imports them.
+
+| File / folder | Role |
+| --- | --- |
+| `AGENTS.md` | Project invariants and the mandatory design workflow (research → 3 directions → lock → build → gate) |
+| `PRODUCT.md` | Product truth: who the site is for, what it must prove, the evidence on hand |
+| `DESIGN.md` | Visual system: tokens with roles, type, motion and ban list. Law once `status: locked` |
+| `MISTAKES.md` | Corrected deviations; a repeated one becomes a rule |
+| `design/` | References, direction comps, the approved comp, the anti-slop checklist and audits |
+| `.claude/skills/impeccable` | Lead design skill ([Impeccable](https://impeccable.style)), plus reviewer agents in `.claude/agents/` and detector hooks in `.claude/settings.json` |
+| `scripts/design/` | `shoot.mjs` (1440/390 screenshots) and `gate.mjs` (deterministic gate: overflow, axe WCAG 2.2 AA, type budget, banned fonts, tap targets, focus, reduced motion) |
+
+```bash
+npm run design:shoot   # screenshots → design/shots/
+npm run design:check   # slop detector + deterministic gate
+```
+
+---
+
 ## ✦ Getting Started
 
 ### Prerequisites
